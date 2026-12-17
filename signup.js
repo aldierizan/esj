@@ -157,18 +157,24 @@
     const birth = new Date(0);
     birth.setFullYear(year, month - 1, day);
     birth.setHours(0, 0, 0, 0);
-    if (birth.getFullYear() !== year || birth.getMonth() !== month - 1 || birth.getDate() !== day || value > localISODate()) return '';
+    if (birth.getFullYear() !== year || birth.getMonth() !== month - 1 || birth.getDate() !== day || value < birthdayInput.min || value > localISODate()) return '';
     const today = dateParts(new Date());
     return today[0] - year - ((today[1] < month || (today[1] === month && today[2] < day)) ? 1 : 0);
   }
+  // Do not rewrite min/max while the user types: Chromium rebuilds the
+  // native date editor and can lose digits in the year segment.
+  function updateBirthdayLimit() {
+    const today = localISODate();
+    if (birthdayInput.max !== today) birthdayInput.max = today;
+  }
   function updateAge() {
-    birthdayInput.max = localISODate();
     ageInput.value = calculateAge(birthdayInput.value);
   }
+  updateBirthdayLimit();
   updateAge();
   birthdayInput.addEventListener('input', updateAge);
   birthdayInput.addEventListener('change', () => { updateAge(); clearError('birthday'); clearError('age'); });
-  window.addEventListener('pageshow', updateAge);
+  window.addEventListener('pageshow', () => { updateBirthdayLimit(); updateAge(); });
   whatsappInput.addEventListener('input', () => {
     whatsappInput.value = whatsappInput.value.replace(/[^0-9+()\-\s]/g, '');
   });
