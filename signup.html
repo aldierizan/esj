@@ -14,7 +14,7 @@
 <link href="assets/favicon-16x16.png?v=20260921" rel="icon" sizes="16x16" type="image/png"/>
 <link href="assets/apple-touch-icon.png?v=20260921" rel="apple-touch-icon" sizes="180x180"/>
 </head>
-<body>
+<body class="signup-page">
 <header class="site-header">
 <div class="container nav-wrap">
 <a aria-label="PT Ekasanti Jayamulia home" class="brand" href="index.html#home">
@@ -42,8 +42,8 @@
 <p>Fill in your information below. Our team will review your submission and contact you through WhatsApp for further information.</p>
 </div>
 <div class="signup-hero-note">
-<strong>All fields are required, except Question.</strong>
-<span>Semua kolom wajib diisi, kecuali Pertanyaan.</span>
+<strong>All fields are required, except Photo, SKCK and Question.</strong>
+<span>Semua kolom wajib diisi, kecuali Pas Foto, SKCK dan Pertanyaan.</span>
 </div>
 </div>
 </section>
@@ -136,7 +136,139 @@
 <label for="job-interest">Bidang Pekerjaan yang Diminati / Preferred Field of Work <span class="required-mark">*</span></label>
 <input aria-describedby="error-job_interest" id="job-interest" maxlength="300" name="job_interest" placeholder="Contoh: manufaktur, hospitality, atau pekerjaan rumah tangga" required="" type="text"/>
 <span class="field-error" data-error-for="job_interest" id="error-job_interest"></span>
-</div><div class="form-field full-width">
+</div>
+<section class="application-documents full-width" aria-labelledby="documents-title">
+  <div class="documents-heading">
+    <h3 id="documents-title">Application documents</h3>
+    <p>Attach your CV to continue. You can add the other documents if available.</p>
+  </div>
+<div class="form-field resume-field document-primary" id="resume-field">
+  <div class="resume-heading">
+    <label for="resume" id="resume-label">Resume / CV <span class="required-mark">*</span></label>
+  </div>
+  <p class="resume-intro">Attach your latest CV to help our recruitment team review your application.</p>
+  <div class="resume-upload" id="resume-upload">
+    <input class="resume-input" type="file" id="resume" name="resume" required aria-required="true" accept=".pdf,application/pdf" aria-labelledby="resume-label" aria-describedby="resume-restrictions documents-privacy error-resume"/>
+    <label class="resume-dropzone" id="resume-dropzone" for="resume">
+      <span class="resume-upload-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m-4 4 4-4 4 4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg>
+      </span>
+      <span class="resume-drop-title">Drag and drop your resume here</span>
+      <span class="resume-drop-mobile">Upload your resume</span>
+      <span class="resume-drop-subtitle">or choose a file from your device</span>
+      <span class="resume-browse">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span>Choose file</span>
+      </span>
+      <span class="resume-restrictions" id="resume-restrictions"><span>PDF only</span><span aria-hidden="true" class="resume-dot"></span><span>Max. 5 MB</span></span>
+    </label>
+    <div class="resume-selected" id="resume-selected" hidden>
+      <div class="resume-file-icon" aria-hidden="true">
+        <svg viewBox="0 0 32 40" width="32" height="40" fill="none"><path d="M5 1h14l12 12v23a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3Z" fill="#fff" stroke="currentColor" stroke-width="1.5"/><path d="M19 1v12h12" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><rect x="0" y="21" width="28" height="13" rx="3" fill="currentColor"/><text id="resume-file-badge" x="14" y="30.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="white" font-family="Arial,sans-serif">PDF</text></svg>
+      </div>
+      <div class="resume-file-info">
+        <strong class="resume-filename" id="resume-filename"></strong>
+        <span class="resume-file-meta" id="resume-filesize"></span>
+        <span class="resume-file-status" id="resume-file-status" role="status" aria-live="polite"></span>
+      </div>
+      <div class="resume-actions">
+        <button type="button" class="resume-replace" id="resume-replace"><span>Change</span></button>
+        <button type="button" class="resume-remove" id="resume-remove" aria-label="Remove resume" title="Remove resume">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <span class="field-error" data-error-for="resume" id="error-resume" role="alert"></span>
+</div>
+<div class="documents-optional-grid">
+<div class="form-field resume-field document-optional" id="photo-field">
+  <div class="resume-heading">
+    <label for="photo" id="photo-label">Recent photo (3 × 4 cm)</label>
+    <span class="optional-label">Optional</span>
+  </div>
+  <p class="resume-intro">Use a recent, clear portrait photo.</p>
+  <div class="resume-upload" id="photo-upload">
+    <input class="resume-input" type="file" id="photo" name="photo" accept=".jpg,.jpeg,.png,image/jpeg,image/png" aria-labelledby="photo-label" aria-describedby="photo-restrictions documents-privacy error-photo"/>
+    <label class="resume-dropzone" id="photo-dropzone" for="photo">
+      <span class="resume-upload-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="9" r="3"/><path d="M6 19v-1a6 6 0 0 1 12 0v1"/></svg>
+      </span>
+      <span class="resume-drop-title">Drag and drop your photo</span>
+      <span class="resume-drop-mobile">Upload your photo</span>
+      <span class="resume-drop-subtitle">or choose a file from your device</span>
+      <span class="resume-browse">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span>Choose file</span>
+      </span>
+      <span class="resume-restrictions" id="photo-restrictions"><span>JPG, PNG</span><span aria-hidden="true" class="resume-dot"></span><span>Max. 5 MB</span></span>
+    </label>
+    <div class="resume-selected" id="photo-selected" hidden>
+      <div class="resume-file-icon" aria-hidden="true">
+        <svg viewBox="0 0 32 40" width="32" height="40" fill="none"><path d="M5 1h14l12 12v23a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3Z" fill="#fff" stroke="currentColor" stroke-width="1.5"/><path d="M19 1v12h12" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><rect x="0" y="21" width="28" height="13" rx="3" fill="currentColor"/><text id="photo-file-badge" x="14" y="30.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="white" font-family="Arial,sans-serif">PDF</text></svg>
+      </div>
+      <div class="resume-file-info">
+        <strong class="resume-filename" id="photo-filename"></strong>
+        <span class="resume-file-meta" id="photo-filesize"></span>
+        <span class="resume-file-status" id="photo-file-status" role="status" aria-live="polite"></span>
+      </div>
+      <div class="resume-actions">
+        <button type="button" class="resume-replace" id="photo-replace"><span>Change</span></button>
+        <button type="button" class="resume-remove" id="photo-remove" aria-label="Remove file" title="Remove file">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <span class="field-error" data-error-for="photo" id="error-photo" role="alert"></span>
+</div>
+<div class="form-field resume-field document-optional" id="skck-field">
+  <div class="resume-heading">
+    <label for="skck" id="skck-label">Police clearance (SKCK)</label>
+    <span class="optional-label">Optional</span>
+  </div>
+  <p class="resume-intro">Attach a legible copy, if available.</p>
+  <div class="resume-upload" id="skck-upload">
+    <input class="resume-input" type="file" id="skck" name="skck" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" aria-labelledby="skck-label" aria-describedby="skck-restrictions documents-privacy error-skck"/>
+    <label class="resume-dropzone" id="skck-dropzone" for="skck">
+      <span class="resume-upload-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM14 3v5h5M9 13l2 2 4-4M9 18h6"/></svg>
+      </span>
+      <span class="resume-drop-title">Drag and drop your SKCK</span>
+      <span class="resume-drop-mobile">Upload your SKCK</span>
+      <span class="resume-drop-subtitle">or choose a file from your device</span>
+      <span class="resume-browse">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span>Choose file</span>
+      </span>
+      <span class="resume-restrictions" id="skck-restrictions"><span>PDF, JPG, PNG</span><span aria-hidden="true" class="resume-dot"></span><span>Max. 5 MB</span></span>
+    </label>
+    <div class="resume-selected" id="skck-selected" hidden>
+      <div class="resume-file-icon" aria-hidden="true">
+        <svg viewBox="0 0 32 40" width="32" height="40" fill="none"><path d="M5 1h14l12 12v23a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3Z" fill="#fff" stroke="currentColor" stroke-width="1.5"/><path d="M19 1v12h12" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><rect x="0" y="21" width="28" height="13" rx="3" fill="currentColor"/><text id="skck-file-badge" x="14" y="30.5" text-anchor="middle" font-size="8.5" font-weight="800" fill="white" font-family="Arial,sans-serif">PDF</text></svg>
+      </div>
+      <div class="resume-file-info">
+        <strong class="resume-filename" id="skck-filename"></strong>
+        <span class="resume-file-meta" id="skck-filesize"></span>
+        <span class="resume-file-status" id="skck-file-status" role="status" aria-live="polite"></span>
+      </div>
+      <div class="resume-actions">
+        <button type="button" class="resume-replace" id="skck-replace"><span>Change</span></button>
+        <button type="button" class="resume-remove" id="skck-remove" aria-label="Remove file" title="Remove file">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <span class="field-error" data-error-for="skck" id="error-skck" role="alert"></span>
+</div>
+</div>
+  <small class="resume-help" id="documents-privacy">
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>
+    <span>Documents are sent only when you submit. Access is restricted to authorized recruitment staff.</span>
+  </small>
+</section>
+<div class="form-field full-width">
 <label for="question">Pertanyaan / Question <span class="optional-label">Optional</span></label>
 <textarea aria-describedby="error-question" id="question" maxlength="3000" name="question" placeholder="Tulis pertanyaan jika ada / Write your question, if any" rows="4"></textarea>
 <span class="field-error" data-error-for="question" id="error-question"></span></div></div>

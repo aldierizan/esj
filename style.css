@@ -1892,3 +1892,75 @@ h2 { font-weight: 700; line-height: 1.2; font-size: clamp(2rem, 3.3vw, 2.8rem); 
 /* Centered copyright footer */
 .footer-bottom { justify-content: center; text-align: center; }
 @media (max-width: 760px) { .footer-bottom { align-items: center; } }
+
+
+/* Resume uploader: matches the registration form's navy/blue palette. */
+.resume-heading { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+.resume-heading label { margin: 0; }
+.resume-heading .optional-label { margin-left: 0; }
+.resume-intro { margin: 0 0 12px; color: var(--text); font-size: .81rem; line-height: 1.5; }
+.resume-upload { position: relative; }
+.form-field .resume-input { position: absolute; width: 1px; height: 1px; min-height: 0; margin: 0; padding: 0; clip-path: inset(50%); overflow: hidden; white-space: nowrap; border: 0; }
+.resume-upload [hidden] { display: none !important; }
+.form-field .resume-dropzone {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 0; margin: 0; padding: 24px 16px 20px; min-height: 212px;
+  border: 1.5px dashed #a8c6e4; border-radius: 14px; background: #f7fbff;
+  cursor: pointer; text-align: center; transition: background .18s, border-color .18s, box-shadow .18s;
+}
+.form-field .resume-dropzone:hover, .resume-upload.is-dragover .resume-dropzone { border-color: var(--blue-2); background: #eaf4ff; }
+.resume-upload:focus-within .resume-dropzone { border-color: var(--blue-2); box-shadow: 0 0 0 3px #1188f626; }
+.resume-upload-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 11px; border: 1px solid #d6e7f9; border-radius: 14px; color: var(--navy); background: #eaf4ff; }
+.resume-drop-title, .resume-drop-mobile { font-weight: 750; color: var(--ink); font-size: .92rem; line-height: 1.4; }
+.resume-drop-mobile { display: none; }
+.resume-drop-subtitle { margin: 3px 0 13px; color: var(--text); font-size: .78rem; font-weight: 400; line-height: 1.45; }
+.resume-browse { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 39px; padding: 7px 16px; border: 1px solid #b7cde4; border-radius: 9px; background: var(--white); color: var(--navy); box-shadow: 0 2px 5px #15324f0b; font-size: .8rem; font-weight: 750; line-height: 1.3; }
+.resume-dropzone:hover .resume-browse { border-color: var(--navy); }
+.resume-restrictions { display: flex; align-items: center; gap: 8px; margin-top: 11px; color: #64788d; font-size: .73rem; font-weight: 500; }
+.resume-dot { width: 3px; height: 3px; border-radius: 50%; background: #8498ac; }
+.resume-selected { display: flex; align-items: center; gap: 13px; padding: 16px; border: 1px solid #c8dfec; border-radius: 13px; background: #f8fcff; min-height: 94px; }
+.resume-upload.is-dragover .resume-selected { border-color: var(--blue-2); background: #eaf4ff; }
+.resume-file-icon { flex: 0 0 44px; width: 44px; height: 54px; display: grid; place-items: center; color: #bc3c3e; }
+.resume-file-info { display: flex; flex-direction: column; gap: 3px; flex: 1; min-width: 0; line-height: 1.4; }
+.resume-filename { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .87rem; color: var(--ink); }
+.resume-file-meta { font-size: .75rem; color: var(--text); }
+.resume-file-status { font-size: .74rem; color: #187344; font-weight: 650; }
+.resume-actions { display: flex; align-items: center; gap: 5px; flex: 0 0 auto; }
+.resume-actions button { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; border: 1px solid transparent; border-radius: 8px; cursor: pointer; background: transparent; transition: background .15s, border-color .15s; }
+.resume-replace { padding: 7px 10px; color: var(--navy); font-size: .79rem; font-weight: 750; }
+.resume-replace:hover { background: #eaf4ff; }
+.resume-remove { width: 40px; color: #677a8e; }
+.resume-remove:hover { color: #b52b31; background: #ffeded; }
+.resume-actions button:focus-visible, .resume-upload:focus-within .resume-selected { outline: 2px solid var(--blue-2); outline-offset: 2px; }
+.resume-help { display: flex; align-items: flex-start; gap: 6px; margin-top: 9px; color: #64788d; font-size: .73rem; line-height: 1.5; }
+.resume-help svg { flex: 0 0 15px; margin-top: 1px; }
+.resume-field.has-error .resume-dropzone, .resume-field.has-error .resume-selected { border-color: #d63638; background: #fff8f8; }
+.resume-field.has-error .resume-file-status { color: #b52b31; }
+.resume-upload.is-busy { opacity: .7; }
+.resume-upload.is-busy .resume-dropzone, .resume-actions button:disabled { cursor: not-allowed; }
+@media (max-width: 640px), (pointer: coarse) {
+  .resume-drop-title { display: none; }
+  .resume-drop-mobile { display: inline; }
+  .resume-drop-subtitle { display: none; }
+  .resume-browse { margin-top: 13px; min-height: 44px; }
+  .resume-selected { gap: 10px; padding: 12px; flex-wrap: wrap; }
+  .resume-file-icon { flex-basis: 36px; }
+  .resume-file-info { flex-basis: calc(100% - 46px); }
+  .resume-actions { width: 100%; justify-content: flex-end; padding-top: 6px; border-top: 1px solid #e1ebf4; }
+  .resume-actions button { min-height: 44px; }
+  .resume-remove { width: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .resume-dropzone, .resume-actions button { transition: none !important; } }
+
+
+/* Application documents: one required CV and two optional documents. */
+.application-documents { grid-column: 1 / -1; min-width: 0; display: grid; gap: 18px; padding-top: 20px; border-top: 1px solid #dce6ef; }
+.documents-heading h3 { margin: 0 0 5px; color: var(--ink); font-size: 1.13rem; font-weight: 800; }
+.documents-heading p { margin: 0; color: var(--text); font-size: .84rem; line-height: 1.55; }
+.documents-optional-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; }
+.application-documents .resume-help { margin-top: 0; }
+.application-documents .resume-file-icon.is-image { color: var(--navy); }
+.application-documents .resume-heading label { overflow-wrap: anywhere; }
+
+/* Avoid covering form controls on small screens; the signup help link remains available. */
+@media (max-width: 640px) { .signup-page .floating-whatsapp { display: none; } }

@@ -1,7 +1,7 @@
 # EJM registration: update Google Sheets safely
 
-This revision makes every applicant field mandatory except Question.
-The sheet columns remain on schema 2; required-field rules are validation version 3.
+This revision makes the nine applicant fields and Resume / CV mandatory. Question, Photo and SKCK are optional.
+The sheet is on schema 4; required-field rules are validation version 5. See RESUME_SETUP.md for document upload configuration.
 Deploy the updated frontend and matching backend together.
 
 ## Existing website / existing Sheet
@@ -12,7 +12,7 @@ Deploy the updated frontend and matching backend together.
 4. Select **setup** in the editor's function dropdown and run it once. Approve the
    Google authorization request using the Sheet owner's account.
 5. `setup()` stores the target Sheet's ID in private Script Properties. It creates
-   `Sign Ups` when absent and appends missing headers. It does not delete old rows.
+   `Sign Ups` when absent and appends missing headers. It also creates missing private Drive folders for CV, photo and SKCK; rerun setup even if you ran it for the previous version. It does not delete old rows.
 6. Open **Deploy > Manage deployments**, edit your existing web-app deployment,
    select a **New version**, and deploy. Editing the existing deployment preserves
    its URL. Confirm **Execute as: Me** and public **Anyone** access where your
@@ -22,7 +22,7 @@ Deploy the updated frontend and matching backend together.
 8. Upload the updated website files. Do not publish the applicant Sheet itself.
 9. Submit a clearly labelled test application and verify every column in the Sheet.
 
-The uploaded ZIP contains the placeholder below, not a configured live endpoint:
+The current ZIP retains the configured endpoint from the provided repository. If you need to replace it, the format is:
 
 ```html
 <form id="signup-form"
@@ -68,6 +68,9 @@ For a sheet with the original A:J layout, the columns become:
 | K | Pengalaman Kerja Sebelumnya / Previous Work Experience |
 | L | Bidang Pekerjaan yang Diminati / Preferred Field of Work |
 | M | Submission ID |
+| N | Resume URL |
+| O | Photo URL |
+| P | SKCK URL |
 
 Existing A:J records are not moved or rewritten. Older records remain blank in
 new columns. If the sheet already contains extra staff-maintained columns, new
@@ -86,16 +89,15 @@ work experience and preferred field of work. Age is recomputed on the server fro
 a supplied browser age is not trusted. Date boundaries use Asia/Jakarta on the
 server. No new minimum-age or eligibility rule has been introduced.
 
-Only Question is optional. Previous work experience and preferred field of work
+Question, Photo and SKCK are optional. CV is mandatory. Previous work experience and preferred field of work
 cannot be blank or whitespace-only. Applicants without experience may enter
-"Belum ada pengalaman". Both fields retain their length limits. No document
-upload or additional personal-data field has been added.
+"Belum ada pengalaman". Both fields retain their length limits. The allowed formats, size limits and Drive folders are described in RESUME_SETUP.md.
 
 ## Confirmation and errors
 
 A completed network request alone cannot establish that a row was saved.
 The frontend uses a form-encoded POST, follows redirects, and checks a
-readable JSON response with `success: true`, `schemaVersion: 2`, `validationVersion: 3`, and the matching
+readable JSON response with `success: true`, `schemaVersion: 4`, `validationVersion: 5`, and the matching
 submission ID before clearing the form or showing success.
 
 If access settings, a login redirect, CORS restrictions, a timeout, or an outdated
@@ -109,11 +111,11 @@ The runtime integration still needs a live test in your deployed environment.
 
 ## Live test checklist
 
-- Fill all nine required fields, leave Question empty, and verify the saved values.
+- Fill all nine required fields and attach a CV, leave Question/Photo/SKCK empty, and verify the saved values. Then test all attachments and verify their respective links.
 - Leave work experience or preferred field of work blank; confirm submission is rejected.
-- Leave a required field blank; the frontend should stop before posting.
+- Leave a required field or CV blank; the frontend should stop before posting.
 - Verify age near a birthday, WhatsApp leading zeroes, and question text.
-- Open the deployed /exec URL: the health response must show schemaVersion 2 and validationVersion 3.
+- Open the deployed /exec URL: the health response must show schemaVersion 4 and validationVersion 5.
 - An earlier validation version is not sufficient for this frontend.
 - Check that an existing application row is unchanged after the upgrade.
 - Verify the form from the actual GitHub Pages/custom-domain site, not only local.
@@ -126,7 +128,7 @@ No actual Google Sheet writes were performed during development of this revision
 The Sheet and its applicant data should remain private. No Sheet-reading endpoint,
 Google account credentials, or private API token is exposed in the frontend. The
 web app endpoint is public so visitors can submit. A honeypot is only basic bot
-filtering, not comprehensive abuse protection. Review who can access the Sheet,
+filtering, not comprehensive abuse protection. Review who can access the Sheet and the separate private Drive folders (especially SKCK),
 retention, consent wording, and abuse controls before accepting real applications.
 No applicant data is saved into localStorage or embedded in a page URL.
 
